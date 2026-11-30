@@ -19,7 +19,7 @@ dependencies = [
     "langgraph>=0.6.11",
     "httpx>=0.29.0",
     "fastapi>=0.165.0",
-    "uvicorn[standard]>=0.54.0",
+    "uvicorn[standard]>=0.55.0",
     "sse-starlette>=2.4.1",
     "pydantic>=2.14.4",
     # DuckDB powers the event trace store — every yielded SSE event is
@@ -40,7 +40,7 @@ dev = [
     "pytest-cov>=4.1.0",
     # Property-based testing — used by tests/test_amr_parser_qa.py to
     # fuzz invariants on the AmrParserClient splitter/offset bookkeeping.
-    "hypothesis>=6.170.17",
+    "hypothesis>=6.170.27",
 ]
 # Optional AMR parser dep. amrlib is t5-based and pulls a ~500 MB
 # checkpoint on first model load — opt-in only. The AmrParserClient
