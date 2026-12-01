@@ -5,7 +5,7 @@ description = "Sidecar service that executes catalyst-llm-sdk tool calls server-
 requires-python = ">=3.15.2"
 dependencies = [
     "fastapi>=0.165.0",
-    "uvicorn[standard]>=0.54.0",
+    "uvicorn[standard]>=0.55.0",
     "httpx>=0.29.0",
     "pydantic>=2.14.4",
     # browse_page (Pass 2):
