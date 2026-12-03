@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
     "langgraph>=0.6.11",
-    "langchain-core>=0.3.86",
+    "langchain-core>=1.9.0",
     "pydantic>=2.14.4",
     "mcp>=1.30.0",
     "httpx>=0.29.0",
