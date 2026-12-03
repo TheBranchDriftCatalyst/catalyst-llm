@@ -26,7 +26,7 @@ dependencies = [
     # async-written to a queryable file so we can debug runaway loops,
     # measure cost-per-run, and (eventually) replay individual steps.
     # Modelled on langgraph-dev's api/app/persistence/event_store.py.
-    "duckdb>=1.5.6",
+    "duckdb>=2.0.1",
     # Per-node Pydantic config schemas + extraction-domain models live
     # in catalyst-exgraph. agents/extraction.py imports them at module
     # load via the auto-import in agents/__init__.py. Path-source in
