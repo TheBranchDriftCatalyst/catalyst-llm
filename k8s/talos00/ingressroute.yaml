@@ -73,6 +73,16 @@ spec:
         # a way that looks like a backend outage: fetch() to /api/* gets a 302 to
         # a different origin, the browser blocks it for CORS, and the UI reports
         # "backend unreachable" while the API is healthy.
+        # lan-only IS DECLARED HERE, not left to Kyverno, and that is load-bearing.
+        # ingressroute-lan-only-talos00 injects it if absent, which made the live
+        # list differ from git -- so this app carried an ArgoCD ignoreDifferences on
+        # .spec.routes[].middlewares to stop the two fighting. That ignore also meant
+        # NO middleware change in git could ever apply: ArgoCD reported Synced while
+        # the live list stayed stale, and the authentik -> authentik-lan switch was
+        # silently a no-op. Declaring lan-only explicitly makes Kyverno's add-if-absent
+        # a no-op, so the ignore could be removed and middlewares are managed again.
+        - name: lan-only
+          namespace: traefik
         - name: authentik-lan
           namespace: authentik
       services:
@@ -136,6 +146,16 @@ spec:
         # a way that looks like a backend outage: fetch() to /api/* gets a 302 to
         # a different origin, the browser blocks it for CORS, and the UI reports
         # "backend unreachable" while the API is healthy.
+        # lan-only IS DECLARED HERE, not left to Kyverno, and that is load-bearing.
+        # ingressroute-lan-only-talos00 injects it if absent, which made the live
+        # list differ from git -- so this app carried an ArgoCD ignoreDifferences on
+        # .spec.routes[].middlewares to stop the two fighting. That ignore also meant
+        # NO middleware change in git could ever apply: ArgoCD reported Synced while
+        # the live list stayed stale, and the authentik -> authentik-lan switch was
+        # silently a no-op. Declaring lan-only explicitly makes Kyverno's add-if-absent
+        # a no-op, so the ignore could be removed and middlewares are managed again.
+        - name: lan-only
+          namespace: traefik
         - name: authentik-lan
           namespace: authentik
       services:
